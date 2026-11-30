@@ -82,10 +82,11 @@ p{margin:0;text-wrap:pretty}
 .skip:focus{top:12px}
 
 /* ---------- botões e formulário ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r-ctl);font:600 16px/1 var(--text);cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--ease-out),box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r-ctl);font:700 19px/1 var(--text);cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--ease-out),box-shadow .2s}
 .btn:active{transform:scale(.98)}
-.btn-gold{background:var(--gold);color:var(--petrol)}
-.btn-gold:hover{background:#E0B25C}
+/* Texto claro no dourado: mesmo par do app (goldDeep + branco); 19px bold conta como texto grande (contraste 3,2:1) */
+.btn-gold{background:var(--gold-deep);color:#fff}
+.btn-gold:hover{background:#A57826}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:#22314F}
 .btn[disabled]{opacity:.7;cursor:progress}
@@ -119,8 +120,8 @@ p{margin:0;text-wrap:pretty}
 .topbar nav{display:flex;align-items:center;gap:28px;font-size:15px}
 .topbar nav a{text-decoration:none;color:var(--on-petrol-2);transition:color .2s}
 .topbar nav a:hover{color:var(--on-petrol)}
-.topbar nav a.btn{min-height:44px;padding:0 18px;font-size:15px;color:var(--petrol)}
-.topbar nav a.btn:hover{color:var(--petrol)}
+.topbar nav a.btn{min-height:44px;padding:0 18px;color:#fff}
+.topbar nav a.btn:hover{color:#fff}
 @media (max-width:860px){.topbar nav a:not(.btn){display:none}}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(24px,5vw,64px);position:relative}
@@ -237,7 +238,7 @@ section{position:relative}
 .sheet h5{margin:16px 0 4px;font:700 15px var(--display)}
 .sheet p{font-size:13.5px;color:var(--ink-2);line-height:1.45}
 .sheet .fake-btn{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:var(--r-ctl);font-weight:600;font-size:15px}
-.sheet .fake-btn.gold{background:var(--gold);color:var(--navy)}
+.sheet .fake-btn.gold{background:var(--gold-deep);color:#fff}
 .sheet .fake-btn.line{border:1px solid var(--outline);color:var(--navy);margin-top:8px}
 .sheet .icon{width:18px;height:18px}
 
@@ -367,7 +368,7 @@ footer{background:var(--petrol);color:var(--on-petrol-2);border-top:1px solid va
 
       <div class="stage">
                 <div class="phone">
-          <img src="/img/eventos-440.webp" srcset="/img/eventos-440.webp 440w, /img/eventos-880.webp 880w" sizes="300px" width="440" height="956" alt="Tela Eventos do Eldoro: te devem R$ 1.960,00 somando todos os eventos; Churrasco de sábado com R$ 360,00 a receber e Viagem para Gramado com R$ 1.600,00 a receber." fetchpriority="high">
+          <img src="/img/eventos-440.webp" srcset="/img/eventos-440.webp 440w, /img/eventos-880.webp 880w" sizes="300px" width="440" height="956" alt="Tela Eventos do Eldoro: te devem R$ 1.960,00 somando todos os eventos; Churrasco de sábado com R$ 360,00 a receber e Viagem para Barcelona com R$ 1.600,00 a receber." fetchpriority="high">
         </div>
 
         <form class="split" id="split" aria-labelledby="split-title" onsubmit="return false">
@@ -465,11 +466,10 @@ footer{background:var(--petrol);color:var(--on-petrol-2);border-top:1px solid va
           <div class="step-visual">
             <div class="sheet" aria-label="Exemplo da folha de convite do evento">
               <div class="grab" aria-hidden="true"></div>
-              <h4>Viagem para Gramado</h4>
+              <h4>Viagem para Barcelona</h4>
               <p class="meta">21 de novembro de 2026, 3 participantes</p>
               <p class="owe">Te devem R$ 1.600,00 neste evento.</p>
               <h5>Convidar por link</h5>
-              <p>Quem abrir o link entra no evento pelo app e vê a parte dele nas despesas. O link vale por 30 dias.</p>
               <div class="fake-btn gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>Compartilhar link</div>
               <div class="fake-btn line" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>Copiar link</div>
             </div>
