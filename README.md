@@ -4,7 +4,7 @@ Os textos legais são rascunhos com `[COLCHETES]`: preencha e revise antes de pu
 Deploy: no Vercel (projeto `eldoro-site`, ligado a `eldoro-group/eldoro-site`). Cada push na `main` publica em produção; outras branches geram prévia. Sem build: o Vercel serve os arquivos como estão.
 
 ## Landing (index.html)
-- Página única, HTML/CSS/JS puros, sem build. A versão anterior está em `index-antiga.html` (pode apagar depois).
+- Página única, HTML/CSS/JS puros, sem build. Scripts em `js/` (nada de script embutido: a política de conteúdo do `vercel.json` bloqueia). A versão anterior está em `index-antiga.html` (pode apagar depois).
 - Cores, fontes (Plus Jakarta Sans + Inter, em `fonts/`), ícones (Lucide, traço 1,5) e screenshots (`img/`, de `eldoro_app/screenshots_loja`) vêm do app.
 - O cartão "Churrasco de sábado" do topo é fixo (R$ 480,00 para 4 pessoas, te devem R$ 360,00): sem campos nem botões ativos.
 - Screenshots novos: gere `img/<nome>-440.webp` e `img/<nome>-880.webp` (largura 440 e 880).
@@ -28,6 +28,8 @@ create policy "site insere na lista de espera" on public.lista_espera
 revoke all on public.lista_espera from anon, authenticated;
 grant insert (email, origem) on public.lista_espera to anon;
 ```
+
+Proteções: o formulário tem um campo escondido que só robô preenche, e o banco aceita no máximo 20 inscrições por minuto (migração `V5__lista_espera_limite` da API).
 
 Ver os inscritos: `select email, origem, criado_em from lista_espera order by criado_em desc;`
 Sem a tabela (ou se a gravação falhar), o site abre o app de e-mail da pessoa com uma mensagem pronta para eldorofinance@gmail.com.
