@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eldoro — racha a conta, não a amizade</title>
+<meta name="description" content="O Eldoro divide as despesas do churrasco, da viagem e do rolê de um jeito justo, até o último centavo, e ainda mostra para onde foi o seu dinheiro no mês. Chega em breve para iPhone e Android.">
+<meta name="theme-color" content="#002D2F">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Eldoro">
+<meta property="og:title" content="Eldoro — racha a conta, não a amizade">
+<meta property="og:description" content="Divida as despesas do rolê de um jeito justo e saiba para onde foi o seu dinheiro no mês.">
+<meta property="og:url" content="https://eldorofinance.com/">
+<meta property="og:image" content="https://eldorofinance.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/PlusJakartaSans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://dwxotibfpzdwkwpxxeoc.supabase.co" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/PlusJakartaSans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/PlusJakartaSans-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  /* Paleta do app (lib/core/theme/app_colors.dart) + verde-petróleo da logomarca */
+  --petrol:#002D2F;
+  --petrol-2:#073B3D;
+  --petrol-line:#1A4C4D;
+  --on-petrol:#F8F4ED;
+  --on-petrol-2:#B9CFCB;
+  --cream:#F8F4ED;
+  --cream-2:#F4EFE6;
+  --surface:#FFFFFF;
+  --navy:#15213A;
+  --ink-2:#5B6474;
+  --ink-3:#6A717D;
+  --gold:#D3A24A;
+  --gold-deep:#B7862F;
+  --gold-text:#80601F;
+  --gold-soft:#F7E6C2;
+  --gold-tint:#FBF0DC;
+  --positive:#1F8A4D;
+  --positive-soft:#E3F2E6;
+  --positive-ink:#176B3C;
+  --alert:#D9413B;
+  --outline:#EFE8DC;
+  --line:#E4DCCD;
+
+  --display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --page:clamp(20px,5vw,56px);
+  --max:1200px;
+  --r-card:20px;
+  --r-ctl:14px;
+  --shadow-card:0 1px 2px rgba(21,33,58,.05),0 10px 28px -12px rgba(21,33,58,.18);
+  --shadow-float:0 2px 6px rgba(0,20,22,.18),0 28px 60px -20px rgba(0,20,22,.55);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--navy);font:400 17px/1.6 var(--text);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:rgba(211,162,74,.25);touch-action:manipulation}
+::selection{background:var(--gold-soft);color:var(--navy)}
+.on-dark ::selection{background:var(--gold);color:var(--petrol)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+.dot{margin-left:-.07em}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--page)}
+.icon{width:22px;height:22px;flex:none}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--gold);color:var(--petrol);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- botões e formulário ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r-ctl);font:600 16px/1 var(--text);cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--ease-out),box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--petrol)}
+.btn-gold:hover{background:#E0B25C}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#22314F}
+.btn[disabled]{opacity:.7;cursor:progress}
+
+.waitlist{max-width:520px}
+.waitlist label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.waitlist .row{display:flex;gap:10px}
+.waitlist input{flex:1;min-width:0;min-height:52px;padding:0 16px;border-radius:var(--r-ctl);border:1px solid var(--line);background:#fff;color:var(--navy);font:400 16px var(--text);transition:border-color .2s,box-shadow .2s}
+.waitlist input::placeholder{color:var(--ink-3)}
+.waitlist input:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(211,162,74,.35)}
+.waitlist input[aria-invalid="true"]{border-color:var(--alert)}
+.waitlist .hint{margin-top:10px;font-size:14px;color:var(--ink-2)}
+.waitlist .hint a{color:var(--gold-text)}
+.waitlist .msg{margin-top:10px;font-size:15px;font-weight:500;min-height:1.5em}
+.waitlist .msg[data-tone="error"]{color:var(--alert)}
+.waitlist .msg[data-tone="ok"]{color:var(--positive)}
+.on-dark .waitlist label{color:var(--on-petrol)}
+.on-dark .waitlist input{border-color:transparent}
+.on-dark .waitlist .hint{color:var(--on-petrol-2)}
+.on-dark .waitlist .hint a{color:var(--gold)}
+.on-dark .waitlist .msg[data-tone="error"]{color:#FFB4AE}
+.on-dark .waitlist .msg[data-tone="ok"]{color:#9BE0B5}
+.waitlist.done .row,.waitlist.done label{display:none}
+@media (max-width:520px){.waitlist .row{flex-direction:column}}
+
+/* ---------- topo + hero ---------- */
+.hero{background:var(--petrol);color:var(--on-petrol);padding-bottom:clamp(64px,9vw,120px);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% 35%;height:80%;background:radial-gradient(closest-side,rgba(211,162,74,.16),transparent);pointer-events:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px;position:relative}
+.topbar img{width:132px;height:auto}
+.topbar nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.topbar nav a{text-decoration:none;color:var(--on-petrol-2);transition:color .2s}
+.topbar nav a:hover{color:var(--on-petrol)}
+.topbar nav a.btn{min-height:44px;padding:0 18px;font-size:15px;color:var(--petrol)}
+.topbar nav a.btn:hover{color:var(--petrol)}
+@media (max-width:860px){.topbar nav a:not(.btn){display:none}}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(24px,5vw,64px);position:relative}
+.hero h1{font-size:clamp(42px,5.3vw,80px);line-height:.98;letter-spacing:-.04em;color:var(--on-petrol)}
+.hero h1 > span{display:block}
+.hero .lede{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--on-petrol-2);max-width:34em;margin:28px 0 36px}
+.hero .lede strong{color:var(--on-petrol);font-weight:600}
+
+/* palco: telefone + cartão de divisão ao vivo */
+.stage{position:relative;min-height:640px;display:flex;justify-content:flex-end}
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:1320/2868;border-radius:44px;padding:9px;background:#0E1A1B;box-shadow:var(--shadow-float),inset 0 0 0 1.5px #2A3B3C}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:36px}
+.stage .phone{margin-right:clamp(0px,2vw,24px)}
+.split{position:absolute;left:0;bottom:-8px;width:min(372px,100%);background:var(--surface);color:var(--navy);border-radius:var(--r-card);box-shadow:var(--shadow-float);padding:20px}
+.split-head{display:flex;gap:12px;align-items:center}
+.ic-circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold-tint);color:var(--gold-text);flex:none}
+.ic-circle .icon{width:20px;height:20px}
+.split-head h2{font-size:17px;letter-spacing:-.01em}
+.split-head p{font-size:13px;color:var(--ink-2)}
+.split-row{display:flex;gap:12px;align-items:end;margin-top:16px}
+.field{flex:1;min-width:0}
+.field label,.people-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.money{display:flex;align-items:center;min-height:46px;border:1px solid var(--outline);border-radius:12px;padding:0 12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.money:focus-within{border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(211,162,74,.3)}
+.money span{font-weight:600;color:var(--ink-2);margin-right:6px}
+.money input{border:0;outline:0;width:100%;min-width:0;font:700 18px var(--display);color:var(--navy);background:transparent;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;border:1px solid var(--outline);border-radius:12px;min-height:46px}
+.stepper button{width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;border-radius:11px;transition:background-color .15s}
+.stepper button:hover{background:var(--cream-2)}
+.stepper button:disabled{color:var(--ink-3);cursor:not-allowed;background:none}
+.stepper output{min-width:26px;text-align:center;font:700 17px var(--display)}
+.shares{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--outline)}
+.shares li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--outline);font-size:15px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold-text);display:grid;place-items:center;font:700 13px var(--display);flex:none}
+.shares .who{flex:1;min-width:0}
+.shares .who small{color:var(--ink-3);font-size:12px;margin-left:4px}
+.shares .val{font:700 15px var(--display);font-variant-numeric:tabular-nums}
+.shares li.extra .val{color:var(--gold-text)}
+.shares li.extra .val::after{content:"+1¢";font:600 10px var(--text);margin-left:5px;vertical-align:2px;color:var(--gold-text)}
+.split-total{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--positive-soft)}
+.split-total span{font-size:14px;font-weight:600;color:var(--positive-ink)}
+.split-total strong{font:800 22px var(--display);color:var(--positive-ink);font-variant-numeric:tabular-nums}
+.split-note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-2);min-height:2.9em}
+.stage-cap{position:absolute;left:0;top:8px;max-width:15em;font-size:14px;line-height:1.45;color:var(--on-petrol-2);display:flex;gap:8px}
+.stage-cap .icon{color:var(--gold);width:18px;height:18px;margin-top:2px}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{min-height:0;flex-direction:column;align-items:center;gap:0}
+  .stage .phone{margin:0;width:min(280px,70vw)}
+  .split{position:relative;left:auto;bottom:auto;margin:-120px auto 0;width:min(400px,100%)}
+  .stage-cap{position:static;max-width:none;order:-1;margin-bottom:20px;align-self:center}
+}
+
+/* ---------- seções claras ---------- */
+section{position:relative}
+.sec{padding-block:clamp(80px,11vw,144px)}
+.sec h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em}
+.sec .intro{font-size:clamp(17px,1.4vw,19px);color:var(--ink-2);max-width:36em;margin-top:20px}
+
+/* a conversa */
+.chat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.chat-copy p+p{margin-top:16px}
+.chat-copy .intro strong{color:var(--navy);font-weight:600}
+.thread{background:var(--cream-2);border:1px solid var(--outline);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.thread-head{display:flex;align-items:center;gap:10px;padding:0 6px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.thread-head .ic-circle{width:36px;height:36px;background:#fff}
+.thread-head b{font-size:15px}
+.thread-head small{display:block;font-size:12px;color:var(--ink-3);font-weight:400}
+.bub{max-width:82%;background:#fff;border-radius:16px 16px 16px 6px;padding:8px 12px 9px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(21,33,58,.06)}
+.bub b{display:block;font-size:12px;font-weight:600;color:var(--gold-text);margin-bottom:1px}
+.bub time{display:block;text-align:right;font-size:11px;color:var(--ink-2);margin-top:2px}
+.bub.me{align-self:flex-end;border-radius:16px 16px 6px 16px;background:#fff}
+.bub.eldoro{align-self:flex-end;background:var(--navy);color:#fff;border-radius:16px 16px 6px 16px;max-width:90%;padding:10px 12px 9px}
+.bub.eldoro time{color:#9AA6BD}
+.invite{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px;border-radius:12px;background:#22304D}
+.invite img{width:38px;height:38px;border-radius:10px}
+.invite b{color:#fff;font-size:14px;margin:0}
+.invite small{display:block;font-size:12px;color:#B7C1D4;word-break:break-all}
+.thread .day{align-self:center;font-size:12px;color:var(--ink-2);background:#fff;border-radius:999px;padding:3px 10px;margin:4px 0}
+@media (max-width:860px){.chat-grid{grid-template-columns:1fr}}
+
+/* passo a passo */
+.how{background:var(--surface);border-block:1px solid var(--outline)}
+.steps{list-style:none;padding:0;margin:clamp(48px,6vw,72px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);counter-reset:step}
+.step{display:flex;flex-direction:column;gap:14px}
+.step-num{font:800 15px var(--display);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff}
+.step h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.step p{color:var(--ink-2);font-size:16px}
+.step-visual{margin-top:auto;padding-top:16px;display:flex;justify-content:center;align-items:flex-end;min-height:420px}
+.step .phone{width:min(220px,62vw);border-radius:34px;padding:7px}
+.step .phone img{border-radius:28px}
+
+/* modos de divisão (passo 2) */
+.modes{width:100%;max-width:320px;background:var(--cream);border:1px solid var(--outline);border-radius:var(--r-card);padding:14px;align-self:center}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--outline);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:4px 6px;font:600 13px/1.15 var(--text);color:var(--ink-2);cursor:pointer;transition:background-color .2s,color .2s}
+.seg button[aria-selected="true"]{background:var(--gold-soft);color:var(--navy)}
+.seg button:hover:not([aria-selected="true"]){color:var(--navy)}
+.mode-panel{padding:16px 4px 4px;font-size:15px;line-height:1.5}
+.mode-panel h4{margin:0 0 6px;font:700 15px var(--display)}
+.mode-panel p{color:var(--ink-2)}
+.mode-lines{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.mode-lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--outline)}
+.mode-lines li span:last-child{font:700 14px var(--display);font-variant-numeric:tabular-nums}
+.mode-lines .muted{color:var(--ink-3)}
+
+/* folha de convite (passo 3) */
+.sheet{width:100%;max-width:320px;background:#fff;border:1px solid var(--outline);border-radius:26px 26px var(--r-card) var(--r-card);box-shadow:var(--shadow-card);padding:12px 18px 18px}
+.sheet .grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h4{margin:0;font:800 18px var(--display)}
+.sheet .meta{font-size:13px;color:var(--ink-2);margin-top:2px}
+.sheet .owe{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--positive-soft);color:var(--positive-ink);font-weight:600;font-size:14px}
+.sheet h5{margin:16px 0 4px;font:700 15px var(--display)}
+.sheet p{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.sheet .fake-btn{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:var(--r-ctl);font-weight:600;font-size:15px}
+.sheet .fake-btn.gold{background:var(--gold);color:var(--navy)}
+.sheet .fake-btn.line{border:1px solid var(--outline);color:var(--navy);margin-top:8px}
+.sheet .icon{width:18px;height:18px}
+
+@media (max-width:960px){
+  .steps{grid-template-columns:1fr;gap:72px;max-width:520px;margin-inline:auto}
+  .step-visual{min-height:0}
+}
+
+.owed{margin-top:clamp(56px,7vw,88px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:28px clamp(22px,4vw,40px);border-radius:28px;background:var(--cream);border:1px solid var(--outline)}
+.owed p{flex:1 1 320px;font-size:17px;color:var(--ink-2)}
+.owed p strong{color:var(--navy)}
+.owed-pair{display:flex;gap:12px;flex-wrap:wrap}
+.owed-pill{background:#fff;border:1px solid var(--outline);border-radius:16px;padding:12px 16px;min-width:150px}
+.owed-pill span{display:block;font-size:13px;color:var(--ink-2)}
+.owed-pill strong{font:800 20px var(--display);font-variant-numeric:tabular-nums}
+.owed-pill.in strong{color:var(--positive)}
+.owed-pill.out strong{color:var(--alert)}
+
+/* o mês */
+.month-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);align-items:center}
+.duo{position:relative;display:flex;justify-content:center;padding:20px 0 40px}
+.duo .phone{width:min(290px,66vw)}
+.duo .phone.back{position:absolute;width:min(250px,56vw);left:calc(50% - 250px);top:70px;transform:rotate(-5deg);opacity:.95;box-shadow:var(--shadow-card)}
+.duo .phone.front{margin-left:150px}
+.month-list{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:26px}
+.month-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.month-list .ic-circle{width:44px;height:44px}
+.month-list h3{font-size:19px;letter-spacing:-.015em;line-height:1.3}
+.month-list p{color:var(--ink-2);font-size:16px;margin-top:4px}
+@media (max-width:960px){
+  .month-grid{grid-template-columns:1fr}
+  .duo{order:2}
+  .duo .phone.back{left:calc(50% - 200px);width:min(210px,50vw)}
+  .duo .phone.front{margin-left:110px;width:min(250px,60vw)}
+}
+@media (max-width:480px){
+  .duo .phone.back{left:0;top:56px}
+  .duo .phone.front{margin-left:28%}
+}
+
+/* em breve */
+.soon{padding-bottom:clamp(80px,11vw,144px)}
+.soon-box{border:1px solid var(--line);border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);background:linear-gradient(180deg,#fff, #FFFDF9)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gold-text);background:var(--gold-tint);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.tag .icon{width:15px;height:15px}
+.soon-box h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em}
+.soon-items{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.soon-items h3{font-size:19px;margin:14px 0 6px;letter-spacing:-.015em}
+.soon-items p{color:var(--ink-2);font-size:16px}
+.fineprint{grid-column:1/-1;font-size:13px;color:var(--ink-3);border-top:1px solid var(--outline);padding-top:18px}
+@media (max-width:860px){.soon-box{grid-template-columns:1fr}.soon-items{grid-template-columns:1fr}}
+
+/* privacidade */
+.privacy{padding-bottom:clamp(80px,11vw,144px)}
+.privacy-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.privacy .phone{width:min(220px,56vw);border-radius:34px;padding:7px}
+.privacy .phone img{border-radius:28px}
+.privacy h2{font-size:clamp(30px,3.8vw,46px);line-height:1.05;letter-spacing:-.035em}
+.privacy ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.privacy li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+.privacy li .icon{color:var(--positive);margin-top:2px;width:20px;height:20px}
+.privacy li strong{color:var(--navy);font-weight:600}
+.privacy .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.privacy .links a{color:var(--gold-text);font-weight:500}
+@media (max-width:760px){.privacy-grid{grid-template-columns:1fr}.privacy .phone{order:2;margin-inline:auto}}
+
+/* chamada final */
+.final{background:var(--petrol);color:var(--on-petrol);padding-block:clamp(80px,11vw,136px);overflow:hidden}
+.final-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.final h2{text-wrap:balance;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
+.final .intro{color:var(--on-petrol-2);font-size:18px;margin:20px 0 32px;max-width:30em}
+.final-mark{justify-self:center;width:min(280px,60vw);aspect-ratio:1;border-radius:24%;overflow:hidden;box-shadow:var(--shadow-float);transform:rotate(-6deg)}
+.final-mark img{width:100%;height:100%}
+@media (max-width:860px){.final-grid{grid-template-columns:1fr}.final-mark{display:none}}
+
+footer{background:var(--petrol);color:var(--on-petrol-2);border-top:1px solid var(--petrol-line);padding-block:36px calc(36px + env(safe-area-inset-bottom));font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot img{width:104px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot a{color:var(--on-petrol);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* ---------- movimento: um só momento, no hero ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .hero h1 span,.js .hero .lede,.js .hero .waitlist{animation:rise .9s var(--ease-out) both}
+  .js .hero h1 span:nth-child(2){animation-delay:.08s}
+  .js .hero .lede{animation-delay:.16s}
+  .js .hero .waitlist{animation-delay:.24s}
+  .js .stage .phone{animation:rise 1.1s .18s var(--ease-out) both}
+  .js .stage .split{animation:card-in 1s .5s var(--ease-out) both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  @keyframes card-in{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(4px)}}
+  .val.bump{animation:bump .45s var(--ease-out)}
+  @keyframes bump{40%{transform:translateY(-2px);color:var(--gold-text)}}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hero on-dark">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="/" aria-label="Eldoro, página inicial"><img src="/img/logo-eldoro-claro.png" alt="Eldoro" width="360" height="89"></a>
+      <nav aria-label="Seções">
+        <a href="#conversa">Rachar contas</a>
+        <a href="#mes">Seu mês</a>
+        <a href="#em-breve">Em breve</a>
+        <a class="btn btn-gold" href="#lista">Entrar na lista</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid" id="conteudo">
+      <div>
+        <h1><span>Racha a conta<span class="dot">.</span></span><span>Não a amizade<span class="dot">.</span></span></h1>
+        <p class="lede">No churrasco, na viagem, no presente da firma: o Eldoro divide as despesas do grupo de um jeito justo, <strong>até o último centavo</strong>, e cada um vê na hora quanto deve. Sem planilha e sem conta de cabeça no grupo.</p>
+        <form class="waitlist" data-origem="hero" novalidate>
+          <label for="email-hero">Seu e-mail</label>
+          <div class="row">
+            <input id="email-hero" type="email" name="email" autocomplete="email" spellcheck="false" placeholder="voce@email.com" required aria-describedby="hint-hero msg-hero">
+            <button class="btn btn-gold" type="submit">Me avise no lançamento</button>
+          </div>
+          <p class="msg" id="msg-hero" role="status" aria-live="polite"></p>
+          <p class="hint" id="hint-hero">Para iPhone e Android. Usamos seu e-mail só para esse aviso (<a href="/privacidade">privacidade</a>).</p>
+        </form>
+      </div>
+
+      <div class="stage">
+                <div class="phone">
+          <img src="/img/eventos-440.webp" srcset="/img/eventos-440.webp 440w, /img/eventos-880.webp 880w" sizes="300px" width="440" height="956" alt="Tela Eventos do Eldoro: te devem R$ 1.960,00 somando todos os eventos; Churrasco de sábado com R$ 360,00 a receber e Viagem para Gramado com R$ 1.600,00 a receber." fetchpriority="high">
+        </div>
+
+        <form class="split" id="split" aria-labelledby="split-title" onsubmit="return false">
+          <div class="split-head">
+            <span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3" /> <path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" /> <circle cx="12.5" cy="8.5" r="2.5" /></svg></span>
+            <div>
+              <h2 id="split-title">Churrasco de sábado</h2>
+              <p>Você pagou tudo. Mude o valor ou quantas pessoas foram.</p>
+            </div>
+          </div>
+          <div class="split-row">
+            <div class="field">
+              <label for="split-total">Valor total</label>
+              <div class="money"><span aria-hidden="true">R$</span><input id="split-total" name="total" inputmode="decimal" autocomplete="off" spellcheck="false" value="480,00"></div>
+            </div>
+            <div>
+              <span class="people-label" id="people-label">Pessoas</span>
+              <div class="stepper" role="group" aria-labelledby="people-label">
+                <button type="button" id="people-minus" aria-label="Tirar uma pessoa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+                <output id="people-count" aria-live="polite">4</output>
+                <button type="button" id="people-plus" aria-label="Adicionar uma pessoa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <ul class="shares" id="shares" aria-label="Quanto cabe a cada um"></ul>
+          <div class="split-total"><span>Te devem</span><strong id="owed">R$ 360,00</strong></div>
+          <p class="split-note" id="split-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="conversa" aria-labelledby="conversa-title">
+    <div class="wrap chat-grid">
+      <div class="chat-copy">
+        <h2 id="conversa-title">Você conhece essa conversa<span class="dot">.</span></h2>
+        <p class="intro">Alguém pagou a carne, outro o carvão, um terceiro as bebidas. Dois dias depois ninguém lembra quanto ficou para cada um, quem já mandou o Pix e se o Theo, que nem foi, entra na conta.</p>
+        <p class="intro"><strong>No Eldoro, essa conversa termina com uma mensagem.</strong> Você lança o que cada um pagou, manda o link e cada pessoa abre e vê a parte dela.</p>
+      </div>
+
+      <figure class="thread" aria-label="Exemplo de conversa de grupo sobre a divisão de um churrasco">
+        <div class="thread-head">
+          <span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg></span>
+          <b>Churras do Léo<small>Ana, Caio, Léo, Mari, você</small></b>
+        </div>
+        <span class="day">domingo</span>
+        <p class="bub"><b>Léo</b>gente, quanto ficou pra cada um?<time>10:02</time></p>
+        <p class="bub"><b>Mari</b>eu paguei as bebidas, o Caio o carvão e o Léo a carne<time>10:04</time></p>
+        <p class="bub"><b>Caio</b>peraí que vou somar na calculadora<time>10:05</time></p>
+        <p class="bub"><b>Ana</b>achei que era 85, não 92 😅<time>10:11</time></p>
+        <p class="bub"><b>Léo</b>alguém já mandou o pix pra Mari?<time>10:30</time></p>
+        <p class="bub eldoro">Entre no evento “Churras do Léo” no Eldoro para dividirmos as despesas:
+          <span class="invite"><img src="/img/icone-app.png" alt="" width="96" height="96"><span><b>Convite para Churras do Léo</b><small>api.eldorofinance.com/convite/k7Qm2x</small></span></span>
+          <time>10:31</time>
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec how" id="como-funciona" aria-labelledby="como-title">
+    <div class="wrap">
+      <h2 id="como-title">Do primeiro gasto ao último Pix<span class="dot">.</span></h2>
+      <p class="intro">Um evento junta as despesas de um rolê e as pessoas que estavam lá. O Eldoro faz as contas, inclusive as chatas.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Crie o evento e lance as despesas</h3>
+          <p>Nome, data, quem participou e cada item: carne, gelo, pedágio, hospedagem. Se você já sabe o valor total, o app não deixa as despesas passarem dele.</p>
+          <div class="step-visual">
+            <div class="phone"><img src="/img/novo-evento-440.webp" srcset="/img/novo-evento-440.webp 440w, /img/novo-evento-880.webp 880w" sizes="220px" width="440" height="956" loading="lazy" alt="Tela Criar evento: nome do evento, data, valor total, lista de itens e participantes."></div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Escolha como dividir</h3>
+          <p>Cada grupo tem seu jeito. Quem não bebeu não paga a cerveja, e quem ficou com o quarto maior pode pagar um pouco mais.</p>
+          <div class="step-visual">
+            <div class="modes">
+              <div class="seg" role="tablist" aria-label="Formas de dividir">
+                <button type="button" role="tab" id="tab-igual" aria-selected="true" aria-controls="panel-modo">Igualmente</button>
+                <button type="button" role="tab" id="tab-item" aria-selected="false" aria-controls="panel-modo" tabindex="-1">Por item</button>
+                <button type="button" role="tab" id="tab-custom" aria-selected="false" aria-controls="panel-modo" tabindex="-1">Valor customizado</button>
+              </div>
+              <div class="mode-panel" id="panel-modo" role="tabpanel" aria-labelledby="tab-igual" aria-live="polite"></div>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Mande o link para a galera</h3>
+          <p>Compartilhe no grupo. Quem abrir entra no evento pelo app, diz quem é e já vê a parte dele nas despesas.</p>
+          <div class="step-visual">
+            <div class="sheet" aria-label="Exemplo da folha de convite do evento">
+              <div class="grab" aria-hidden="true"></div>
+              <h4>Viagem para Gramado</h4>
+              <p class="meta">21 de novembro de 2026, 3 participantes</p>
+              <p class="owe">Te devem R$ 1.600,00 neste evento.</p>
+              <h5>Convidar por link</h5>
+              <p>Quem abrir o link entra no evento pelo app e vê a parte dele nas despesas. O link vale por 30 dias.</p>
+              <div class="fake-btn gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>Compartilhar link</div>
+              <div class="fake-btn line" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>Copiar link</div>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="owed">
+        <p><strong>Te devem, você deve.</strong> A aba Eventos soma o saldo de todos os seus eventos, então você sabe na hora quem ainda falta acertar, sem caçar mensagem antiga.</p>
+        <div class="owed-pair" aria-label="Exemplo de saldo somando todos os eventos">
+          <div class="owed-pill in"><span>Te devem</span><strong>R$ 1.960,00</strong></div>
+          <div class="owed-pill out"><span>Você deve</span><strong>R$ 0,00</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="mes" aria-labelledby="mes-title">
+    <div class="wrap month-grid">
+      <div class="duo" aria-hidden="false">
+        <div class="phone back"><img src="/img/transacoes-440.webp" srcset="/img/transacoes-440.webp 440w, /img/transacoes-880.webp 880w" sizes="250px" width="440" height="956" loading="lazy" alt="Tela Transações de novembro de 2026: receitas R$ 5.800,00, despesas R$ 2.558,35 e saldo R$ 3.241,65, com a lista de gastos do dia."></div>
+        <div class="phone front"><img src="/img/inicio-440.webp" srcset="/img/inicio-440.webp 440w, /img/inicio-880.webp 880w" sizes="290px" width="440" height="956" loading="lazy" alt="Tela Início: saldo atual de R$ 3.241,65, despesas por categoria com Moradia 64%, Alimentação 23% e Transporte 8%, e as últimas movimentações."></div>
+      </div>
+      <div>
+        <h2 id="mes-title">E o resto do mês, para onde foi?</h2>
+        <p class="intro">Fora do rolê, o Eldoro também cuida do dia a dia. Você abre o app e vê o que entrou, o que saiu e quanto sobrou, sem precisar montar nada.</p>
+        <ul class="month-list">
+          <li><span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span><div><h3>Um gasto lançado em segundos</h3><p>Valor, descrição e categoria. O botão de adicionar fica sempre à mão, em qualquer tela.</p></div></li>
+          <li><span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /> <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></svg></span><div><h3>Onde o dinheiro está indo</h3><p>Despesas por categoria mostram quanto da sua renda vai para moradia, mercado ou transporte.</p></div></li>
+          <li><span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg></span><div><h3>Mês a mês, lado a lado</h3><p>Volte para outubro, compare com novembro e descubra em que mês o dinheiro escapou.</p></div></li>
+          <li><span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg></span><div><h3>Valores escondidos com um toque</h3><p>Abriu o app na fila do mercado? O olho no topo esconde os valores da tela.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="soon" id="em-breve" aria-labelledby="breve-title">
+    <div class="wrap">
+      <div class="soon-box">
+        <div>
+          <span class="tag"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>Em breve</span>
+          <h2 id="breve-title">O próximo passo do seu dinheiro<span class="dot">.</span></h2>
+        </div>
+        <div class="soon-items">
+          <div>
+            <span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span>
+            <h3>Carteira de investimentos</h3>
+            <p>Ações, FIIs, BDRs e ETFs num lugar só, com os rendimentos que caem na conta e uma simulação de onde colocar o próximo aporte.</p>
+          </div>
+          <div>
+            <span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span>
+            <h3>Metas de gasto</h3>
+            <p>Um limite por mês para cada categoria, com quanto ainda resta e um aviso de “perto do limite” antes de estourar.</p>
+          </div>
+        </div>
+        <p class="fineprint">O Eldoro é uma ferramenta de organização e simulação. Não é recomendação de investimento e não garante rentabilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" aria-labelledby="priv-title">
+    <div class="wrap privacy-grid">
+      <div class="phone"><img src="/img/perfil-440.webp" srcset="/img/perfil-440.webp 440w, /img/perfil-880.webp 880w" sizes="220px" width="440" height="956" loading="lazy" alt="Tela Perfil com Política de Privacidade, Termos de Uso e o botão Excluir minha conta."></div>
+      <div>
+        <h2 id="priv-title">Seu dinheiro é assunto seu<span class="dot">.</span></h2>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg><span><strong>Conta protegida por login</strong>, com e-mail e senha ou conta Google.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span><strong>Saiu? Leva tudo junto.</strong> Você exclui a conta e os seus dados direto no app, em Perfil.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span><strong>Gente de verdade do outro lado.</strong> Dúvidas sobre os seus dados vão para <a href="mailto:eldorofinance@gmail.com">eldorofinance@gmail.com</a>.</span></li>
+        </ul>
+        <p class="links"><a href="/privacidade">Política de privacidade</a><a href="/termos">Termos de uso</a><a href="/excluir-conta">Como excluir a conta</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final on-dark" id="lista" aria-labelledby="final-title">
+    <div class="wrap final-grid">
+      <div>
+        <h2 id="final-title">Seja dos primeiros a rachar a conta com o Eldoro<span class="dot">.</span></h2>
+        <p class="intro">O app está chegando à App Store e ao Google Play. Deixe seu e-mail e a gente avisa no dia do lançamento.</p>
+        <form class="waitlist" data-origem="final" novalidate>
+          <label for="email-final">Seu e-mail</label>
+          <div class="row">
+            <input id="email-final" type="email" name="email" autocomplete="email" spellcheck="false" placeholder="voce@email.com" required aria-describedby="hint-final msg-final">
+            <button class="btn btn-gold" type="submit">Me avise no lançamento</button>
+          </div>
+          <p class="msg" id="msg-final" role="status" aria-live="polite"></p>
+          <p class="hint" id="hint-final">Para iPhone e Android. Usamos seu e-mail só para esse aviso (<a href="/privacidade">privacidade</a>).</p>
+        </form>
+      </div>
+      <div class="final-mark" aria-hidden="true"><img src="/img/icone-app-400.png" alt="" width="400" height="400" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="/img/logo-eldoro-claro.png" alt="Eldoro" width="360" height="89" loading="lazy">
+    <nav aria-label="Rodapé">
+      <a href="/privacidade">Privacidade</a>
+      <a href="/termos">Termos</a>
+      <a href="/excluir-conta">Excluir conta</a>
+      <a href="mailto:eldorofinance@gmail.com">eldorofinance@gmail.com</a>
+    </nav>
+    <span>© 2026 <span translate="no">Eldoro</span></span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------------- dinheiro ---------------- */
+const brl = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const fmt = c => brl.format(c / 100).replace(/ /g, ' ');
+function parseCents(text){
+  let s = String(text).replace(/[^\d,.-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  const n = Number(s);
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+}
+
+/* Mesma regra do app (features/events/domain/fair_split.dart):
+   centavos que não dividem por igual vão para os outros antes de quem pagou. */
+function equalTargets(total, people){
+  const base = Math.floor(total / people), rest = total % people;
+  const t = Array(people).fill(base);
+  const order = [...Array(people).keys()].slice(1).concat(0);
+  for (let k = 0; k < rest; k++) t[order[k]]++;
+  return t;
+}
+
+/* ---------------- demo da divisão ---------------- */
+const NAMES = ['Você','Ana','Caio','Mari','Léo','Bia','Theo','Duda'];
+const MIN = 2, MAX = NAMES.length;
+let people = 4, lastVals = [];
+const $ = id => document.getElementById(id);
+const totalIn = $('split-total'), sharesEl = $('shares'), owedEl = $('owed'), noteEl = $('split-note');
+
+function renderSplit(){
+  const total = parseCents(totalIn.value);
+  $('people-count').textContent = people;
+  $('people-minus').disabled = people <= MIN;
+  $('people-plus').disabled = people >= MAX;
+  const t = total ? equalTargets(total, people) : Array(people).fill(0);
+  const base = Math.floor(total / people);
+  sharesEl.innerHTML = '';
+  t.forEach((v, i) => {
+    const li = document.createElement('li');
+    if (v > base) li.className = 'extra';
+    li.innerHTML = `<span class="av" aria-hidden="true">${NAMES[i][0]}</span><span class="who">${NAMES[i]}${i === 0 ? '<small>pagou</small>' : ''}</span><span class="val">${fmt(v)}</span>`;
+    if (lastVals[i] !== undefined && lastVals[i] !== v) li.querySelector('.val').classList.add('bump');
+    sharesEl.appendChild(li);
+  });
+  lastVals = t;
+  owedEl.textContent = fmt(total - t[0]);
+  const extras = t.map((v, i) => v > base ? NAMES[i] : null).filter(Boolean);
+  if (!total) noteEl.textContent = 'Digite um valor, por exemplo 480,00.';
+  else if (extras.length) noteEl.textContent = extras.length === 1
+      ? `Sobrou 1 centavo: ficou com ${extras[0]}, não com você, que pagou.`
+      : `Sobraram ${extras.length} centavos: um para cada um de ${extras.join(', ').replace(/, ([^,]*)$/, ' e $1')}, e nenhum para você, que pagou.`;
+  else noteEl.textContent = 'Divisão exata, sem centavo sobrando.';
+}
+$('people-minus').addEventListener('click', () => { if (people > MIN){ people--; renderSplit(); }});
+$('people-plus').addEventListener('click', () => { if (people < MAX){ people++; renderSplit(); }});
+totalIn.addEventListener('input', renderSplit);
+totalIn.addEventListener('blur', () => { const c = parseCents(totalIn.value); if (c) totalIn.value = (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2}); });
+renderSplit();
+
+/* ---------------- modos de divisão ---------------- */
+const MODES = {
+  'tab-igual': {t:'Igualmente', p:'O total do evento dividido por todo mundo.', lines:[['Você','R$ 160,00'],['Ana','R$ 160,00'],['Caio','R$ 160,00']]},
+  'tab-item': {t:'Por item', p:'Cada despesa só entre quem participou dela.', lines:[['Cerveja, R$ 90,00','Ana e Caio'],['Carne, R$ 300,00','todos'],['Gelo, R$ 18,00','todos']]},
+  'tab-custom': {t:'Valor customizado', p:'Você define quanto cabe a cada um e o app mostra quanto falta distribuir.', lines:[['Você','R$ 200,00'],['Ana','R$ 150,00'],['Falta distribuir','R$ 130,00','muted']]}
+};
+const tabs = [...document.querySelectorAll('.seg [role=tab]')], panel = $('panel-modo');
+function selectTab(btn, focus){
+  tabs.forEach(b => { const on = b === btn; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  panel.setAttribute('aria-labelledby', btn.id);
+  const m = MODES[btn.id];
+  panel.innerHTML = `<h4>${m.t}</h4><p>${m.p}</p><ul class="mode-lines">${m.lines.map(l => `<li${l[2] ? ' class="muted"' : ''}><span>${l[0]}</span><span>${l[1]}</span></li>`).join('')}</ul>`;
+  if (focus) btn.focus();
+}
+tabs.forEach((b, i) => {
+  b.addEventListener('click', () => selectTab(b));
+  b.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d){ e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    if (e.key === 'Home'){ e.preventDefault(); selectTab(tabs[0], true); }
+    if (e.key === 'End'){ e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+  });
+});
+selectTab(tabs[0]);
+
+/* ---------------- lista de espera ----------------
+   Grava no Supabase do Eldoro (tabela lista_espera, só INSERT para anon).
+   SQL em site/README.md. Se a tabela ainda não existir, cai para e-mail. */
+const SUPABASE_URL = 'https://dwxotibfpzdwkwpxxeoc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_v2tQR87b0f4rnPWOQucTCw_stqj6sVw';
+const CONTATO = 'eldorofinance@gmail.com';
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+document.querySelectorAll('form.waitlist').forEach(form => {
+  const input = form.querySelector('input[type=email]'), btn = form.querySelector('button'), msg = form.querySelector('.msg');
+  const say = (text, tone) => { msg.textContent = text; msg.dataset.tone = tone || ''; };
+  input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true'){ input.removeAttribute('aria-invalid'); say(''); }});
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim().toLowerCase();
+    if (!EMAIL_OK.test(email)){
+      input.setAttribute('aria-invalid', 'true');
+      say('Confira o e-mail: falta o @ ou o domínio, como em voce@email.com.', 'error');
+      input.focus();
+      return;
+    }
+    btn.disabled = true; const label = btn.textContent; btn.textContent = 'Enviando…'; say('');
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/lista_espera`, {
+        method: 'POST',
+        headers: {'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+        body: JSON.stringify({email, origem: form.dataset.origem})
+      });
+      if (r.ok || r.status === 409){
+        form.classList.add('done');
+        say(r.status === 409 ? 'Esse e-mail já está na lista. A gente avisa no lançamento.' : 'Pronto! Você está na lista e recebe um e-mail no dia do lançamento.', 'ok');
+        return;
+      }
+      throw new Error(String(r.status));
+    } catch (err) {
+      const assunto = encodeURIComponent('Lista de espera do Eldoro');
+      const corpo = encodeURIComponent(`Quero ser avisado quando o Eldoro chegar às lojas: ${email}`);
+      say('Não conseguimos salvar agora. Abrindo seu app de e-mail para você mandar direto para a gente…', 'error');
+      setTimeout(() => { location.href = `mailto:${CONTATO}?subject=${assunto}&body=${corpo}`; }, 900);
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+});
+</script>
+</body>
+</html>
