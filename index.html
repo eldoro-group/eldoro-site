@@ -221,10 +221,11 @@ section{position:relative}
 .seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:4px 6px;font:600 13px/1.15 var(--text);color:var(--ink-2);cursor:pointer;transition:background-color .2s,color .2s}
 .seg button[aria-selected="true"]{background:var(--gold-soft);color:var(--navy)}
 .seg button:hover:not([aria-selected="true"]){color:var(--navy)}
-.mode-panel{padding:16px 4px 4px;font-size:15px;line-height:1.5}
+.mode-panel{padding:10px 4px 0;font-size:15px;line-height:1.5}
 .mode-panel h4{margin:0 0 6px;font:700 15px var(--display)}
 .mode-panel p{color:var(--ink-2)}
-.mode-lines{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.mode-lines{list-style:none;margin:0;padding:0;font-size:14px}
+.mode-lines li:first-child{border-top:0}
 .mode-lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--outline)}
 .mode-lines li span:last-child{font:700 14px var(--display);font-variant-numeric:tabular-nums}
 .mode-lines .muted{color:var(--ink-3)}
@@ -650,7 +651,7 @@ function selectTab(btn, focus){
   tabs.forEach(b => { const on = b === btn; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   panel.setAttribute('aria-labelledby', btn.id);
   const m = MODES[btn.id];
-  panel.innerHTML = `<h4>${m.t}</h4><p>${m.p}</p><ul class="mode-lines">${m.lines.map(l => `<li${l[2] ? ' class="muted"' : ''}><span>${l[0]}</span><span>${l[1]}</span></li>`).join('')}</ul>`;
+  panel.innerHTML = `<ul class="mode-lines">${m.lines.map(l => `<li${l[2] ? ' class="muted"' : ''}><span>${l[0]}</span><span>${l[1]}</span></li>`).join('')}</ul>`;
   if (focus) btn.focus();
 }
 tabs.forEach((b, i) => {
