@@ -82,9 +82,9 @@ p{margin:0;text-wrap:pretty}
 .skip:focus{top:12px}
 
 /* ---------- botões e formulário ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r-ctl);font:700 19px/1 var(--text);cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--ease-out),box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:var(--r-ctl);font:600 16px/1 var(--text);cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--ease-out),box-shadow .2s}
 .btn:active{transform:scale(.98)}
-/* Texto claro no dourado: mesmo par do app (goldDeep + branco); 19px bold conta como texto grande (contraste 3,2:1) */
+/* Texto claro no dourado: mesmo par do app (goldDeep + branco) */
 .btn-gold{background:var(--gold-deep);color:#fff}
 .btn-gold:hover{background:#A57826}
 .btn-navy{background:var(--navy);color:#fff}
@@ -120,7 +120,7 @@ p{margin:0;text-wrap:pretty}
 .topbar nav{display:flex;align-items:center;gap:28px;font-size:15px}
 .topbar nav a{text-decoration:none;color:var(--on-petrol-2);transition:color .2s}
 .topbar nav a:hover{color:var(--on-petrol)}
-.topbar nav a.btn{min-height:44px;padding:0 18px;color:#fff}
+.topbar nav a.btn{min-height:44px;padding:0 18px;font-size:15px;color:#fff}
 .topbar nav a.btn:hover{color:#fff}
 @media (max-width:860px){.topbar nav a:not(.btn){display:none}}
 
@@ -151,7 +151,8 @@ p{margin:0;text-wrap:pretty}
 .stepper{display:flex;align-items:center;border:1px solid var(--outline);border-radius:12px;min-height:46px}
 .stepper button{width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;border-radius:11px;transition:background-color .15s}
 .stepper button:hover{background:var(--cream-2)}
-.stepper button:disabled{color:var(--ink-3);cursor:not-allowed;background:none}
+.split .stepper button,.split .money input{pointer-events:none;cursor:default}
+.split .stepper button:disabled{color:var(--navy);background:none}
 .stepper output{min-width:26px;text-align:center;font:700 17px var(--display)}
 .shares{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--outline)}
 .shares li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--outline);font-size:15px}
@@ -372,32 +373,32 @@ footer{background:var(--petrol);color:var(--on-petrol-2);border-top:1px solid va
           <img src="/img/eventos-440.webp" srcset="/img/eventos-440.webp 440w, /img/eventos-880.webp 880w" sizes="300px" width="440" height="956" alt="Tela Eventos do Eldoro: te devem R$ 1.960,00 somando todos os eventos; Churrasco de sábado com R$ 360,00 a receber e Viagem para Barcelona com R$ 1.600,00 a receber." fetchpriority="high">
         </div>
 
-        <form class="split" id="split" aria-labelledby="split-title" onsubmit="return false">
+        <div class="split" id="split" role="group" aria-labelledby="split-title">
           <div class="split-head">
             <span class="ic-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3" /> <path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" /> <circle cx="12.5" cy="8.5" r="2.5" /></svg></span>
             <div>
               <h2 id="split-title">Churrasco de sábado</h2>
-              <p>Você pagou tudo. Mude o valor ou quantas pessoas foram.</p>
+              <p>Você pagou tudo. Dividir igualmente.</p>
             </div>
           </div>
           <div class="split-row">
             <div class="field">
               <label for="split-total">Valor total</label>
-              <div class="money"><span aria-hidden="true">R$</span><input id="split-total" name="total" inputmode="decimal" autocomplete="off" spellcheck="false" value="480,00"></div>
+              <div class="money"><span aria-hidden="true">R$</span><input id="split-total" value="480,00" readonly tabindex="-1"></div>
             </div>
             <div>
               <span class="people-label" id="people-label">Pessoas</span>
               <div class="stepper" role="group" aria-labelledby="people-label">
-                <button type="button" id="people-minus" aria-label="Tirar uma pessoa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
-                <output id="people-count" aria-live="polite">4</output>
-                <button type="button" id="people-plus" aria-label="Adicionar uma pessoa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+                <button type="button" disabled tabindex="-1" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+                <output>4</output>
+                <button type="button" disabled tabindex="-1" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
               </div>
             </div>
           </div>
-          <ul class="shares" id="shares" aria-label="Quanto cabe a cada um"></ul>
-          <div class="split-total"><span>Te devem</span><strong id="owed">R$ 360,00</strong></div>
-          <p class="split-note" id="split-note" aria-live="polite"></p>
-        </form>
+          <ul class="shares" aria-label="Quanto cabe a cada um"><li><span class="av" aria-hidden="true">V</span><span class="who">Você<small>pagou</small></span><span class="val">R$&nbsp;120,00</span></li><li><span class="av" aria-hidden="true">A</span><span class="who">Ana</span><span class="val">R$&nbsp;120,00</span></li><li><span class="av" aria-hidden="true">C</span><span class="who">Caio</span><span class="val">R$&nbsp;120,00</span></li><li><span class="av" aria-hidden="true">M</span><span class="who">Mari</span><span class="val">R$&nbsp;120,00</span></li></ul>
+          <div class="split-total"><span>Te devem</span><strong>R$&nbsp;360,00</strong></div>
+          <p class="split-note">Divisão exata, sem centavo sobrando.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -582,63 +583,7 @@ footer{background:var(--petrol);color:var(--on-petrol-2);border-top:1px solid va
 <script>
 document.documentElement.classList.add('js');
 
-/* ---------------- dinheiro ---------------- */
-const brl = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
-const fmt = c => brl.format(c / 100).replace(/ /g, ' ');
-function parseCents(text){
-  let s = String(text).replace(/[^\d,.-]/g, '');
-  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
-  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
-  const n = Number(s);
-  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
-}
-
-/* Mesma regra do app (features/events/domain/fair_split.dart):
-   centavos que não dividem por igual vão para os outros antes de quem pagou. */
-function equalTargets(total, people){
-  const base = Math.floor(total / people), rest = total % people;
-  const t = Array(people).fill(base);
-  const order = [...Array(people).keys()].slice(1).concat(0);
-  for (let k = 0; k < rest; k++) t[order[k]]++;
-  return t;
-}
-
-/* ---------------- demo da divisão ---------------- */
-const NAMES = ['Você','Ana','Caio','Mari','Léo','Bia','Theo','Duda'];
-const MIN = 2, MAX = NAMES.length;
-let people = 4, lastVals = [];
 const $ = id => document.getElementById(id);
-const totalIn = $('split-total'), sharesEl = $('shares'), owedEl = $('owed'), noteEl = $('split-note');
-
-function renderSplit(){
-  const total = parseCents(totalIn.value);
-  $('people-count').textContent = people;
-  $('people-minus').disabled = people <= MIN;
-  $('people-plus').disabled = people >= MAX;
-  const t = total ? equalTargets(total, people) : Array(people).fill(0);
-  const base = Math.floor(total / people);
-  sharesEl.innerHTML = '';
-  t.forEach((v, i) => {
-    const li = document.createElement('li');
-    if (v > base) li.className = 'extra';
-    li.innerHTML = `<span class="av" aria-hidden="true">${NAMES[i][0]}</span><span class="who">${NAMES[i]}${i === 0 ? '<small>pagou</small>' : ''}</span><span class="val">${fmt(v)}</span>`;
-    if (lastVals[i] !== undefined && lastVals[i] !== v) li.querySelector('.val').classList.add('bump');
-    sharesEl.appendChild(li);
-  });
-  lastVals = t;
-  owedEl.textContent = fmt(total - t[0]);
-  const extras = t.map((v, i) => v > base ? NAMES[i] : null).filter(Boolean);
-  if (!total) noteEl.textContent = 'Digite um valor, por exemplo 480,00.';
-  else if (extras.length) noteEl.textContent = extras.length === 1
-      ? `Sobrou 1 centavo: ficou com ${extras[0]}, não com você, que pagou.`
-      : `Sobraram ${extras.length} centavos: um para cada um de ${extras.join(', ').replace(/, ([^,]*)$/, ' e $1')}, e nenhum para você, que pagou.`;
-  else noteEl.textContent = 'Divisão exata, sem centavo sobrando.';
-}
-$('people-minus').addEventListener('click', () => { if (people > MIN){ people--; renderSplit(); }});
-$('people-plus').addEventListener('click', () => { if (people < MAX){ people++; renderSplit(); }});
-totalIn.addEventListener('input', renderSplit);
-totalIn.addEventListener('blur', () => { const c = parseCents(totalIn.value); if (c) totalIn.value = (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2}); });
-renderSplit();
 
 /* ---------------- modos de divisão ---------------- */
 const MODES = {

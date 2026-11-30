@@ -6,7 +6,7 @@ Deploy: no Vercel (projeto `eldoro-site`, ligado a `eldoro-group/eldoro-site`). 
 ## Landing (index.html)
 - Página única, HTML/CSS/JS puros, sem build. A versão anterior está em `index-antiga.html` (pode apagar depois).
 - Cores, fontes (Plus Jakarta Sans + Inter, em `fonts/`), ícones (Lucide, traço 1,5) e screenshots (`img/`, de `eldoro_app/screenshots_loja`) vêm do app.
-- A demo de divisão do topo usa a mesma regra de `features/events/domain/fair_split.dart` (centavo que sobra vai para os outros antes de quem pagou). Mudou a regra no app? Mude também no `<script>`.
+- O cartão "Churrasco de sábado" do topo é fixo (R$ 480,00 para 4 pessoas, te devem R$ 360,00): sem campos nem botões ativos.
 - Screenshots novos: gere `img/<nome>-440.webp` e `img/<nome>-880.webp` (largura 440 e 880).
 
 ### Lista de espera
